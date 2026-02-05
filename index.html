@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraction & Decimal Explorer 🎯</title>
+    <meta name="description" content="Interactive learning app for understanding fractions and decimals">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <h1>Fraction & Decimal Explorer</h1>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="visualizer">🎨 Visualizer</button>
+                <button class="nav-tab" data-tab="compare">⚖️ Compare</button>
+                <button class="nav-tab" data-tab="placevalue">🔢 Place Value</button>
+                <button class="nav-tab" data-tab="playground">🎮 Playground</button>
+                <button class="nav-tab" data-tab="quiz">🏆 Quiz</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Visualizer Tab -->
+            <section id="visualizer" class="tab-content active">
+                <div class="section-header">
+                    <h2>🎨 See Your Fraction</h2>
+                    <p class="subtitle">Type any fraction and watch it come to life!</p>
+                </div>
+                
+                <div class="input-group fraction-input-group">
+                    <div class="fraction-builder">
+                        <input type="number" id="numerator" class="fraction-part" value="1" min="0" max="1000">
+                        <div class="fraction-line"></div>
+                        <input type="number" id="denominator" class="fraction-part" value="4" min="1" max="1000">
+                    </div>
+                    <div class="equals">=</div>
+                    <div class="decimal-display" id="decimalResult">0.25</div>
+                </div>
+
+                <div class="visualization-grid">
+                    <!-- Pie Chart -->
+                    <div class="viz-card">
+                        <h3>🥧 Pie Chart</h3>
+                        <div class="pie-container">
+                            <svg id="pieChart" viewBox="0 0 200 200"></svg>
+                        </div>
+                        <p class="viz-description" id="pieDescription">1 slice out of 4</p>
+                    </div>
+
+                    <!-- Bar Model -->
+                    <div class="viz-card">
+                        <h3>📊 Bar Model</h3>
+                        <div class="bar-container" id="barModel"></div>
+                        <p class="viz-description" id="barDescription">1 part filled out of 4 parts</p>
+                    </div>
+
+                    <!-- Grid/Area Model -->
+                    <div class="viz-card">
+                        <h3>🔲 Grid Model</h3>
+                        <div class="grid-container" id="gridModel"></div>
+                        <p class="viz-description" id="gridDescription">1 square out of 4 squares</p>
+                    </div>
+
+                    <!-- Number Line -->
+                    <div class="viz-card wide">
+                        <h3>📏 Number Line</h3>
+                        <div class="numberline-container">
+                            <svg id="numberLine" viewBox="0 0 500 80"></svg>
+                        </div>
+                        <p class="viz-description" id="lineDescription">0.25 is between 0 and 1</p>
+                    </div>
+                </div>
+
+                <div class="fun-fact-card">
+                    <span class="fun-fact-icon">💡</span>
+                    <p id="funFact">A fraction is just a division problem! 1 ÷ 4 = 0.25</p>
+                </div>
+            </section>
+
+            <!-- Compare Tab -->
+            <section id="compare" class="tab-content">
+                <div class="section-header">
+                    <h2>⚖️ Compare Fractions & Decimals</h2>
+                    <p class="subtitle">Which one is bigger? Let's find out!</p>
+                </div>
+
+                <div class="compare-container">
+                    <div class="compare-side left">
+                        <div class="compare-label">First Number</div>
+                        <div class="fraction-builder small">
+                            <input type="number" id="compare1Num" class="fraction-part" value="51" min="0" max="9999">
+                            <div class="fraction-line"></div>
+                            <input type="number" id="compare1Den" class="fraction-part" value="1000" min="1" max="9999">
+                        </div>
+                        <div class="compare-decimal" id="compare1Decimal">= 0.051</div>
+                        <div class="compare-bar-container">
+                            <div class="compare-bar" id="compareBar1"></div>
+                        </div>
+                    </div>
+
+                    <div class="compare-result" id="compareResult">
+                        <span class="compare-symbol">&lt;</span>
+                        <span class="compare-text">is less than</span>
+                    </div>
+
+                    <div class="compare-side right">
+                        <div class="compare-label">Second Number</div>
+                        <div class="fraction-builder small">
+                            <input type="number" id="compare2Num" class="fraction-part" value="510" min="0" max="9999">
+                            <div class="fraction-line"></div>
+                            <input type="number" id="compare2Den" class="fraction-part" value="1000" min="1" max="9999">
+                        </div>
+                        <div class="compare-decimal" id="compare2Decimal">= 0.510</div>
+                        <div class="compare-bar-container">
+                            <div class="compare-bar" id="compareBar2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compare-visual-section">
+                    <h3>🔍 See the Difference</h3>
+                    <div class="thousand-grid-compare">
+                        <div class="thousand-grid-side">
+                            <div class="thousand-grid" id="thousandGrid1"></div>
+                            <p class="grid-label" id="gridLabel1">51 out of 1000 squares</p>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="thousand-grid-side">
+                            <div class="thousand-grid" id="thousandGrid2"></div>
+                            <p class="grid-label" id="gridLabel2">510 out of 1000 squares</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card">
+                    <span class="insight-icon">🧠</span>
+                    <p id="compareInsight">510/1000 is exactly 10 times bigger than 51/1000! Think of it like having $0.51 vs $0.05 - that's a big difference!</p>
+                </div>
+            </section>
+
+            <!-- Place Value Tab -->
+            <section id="placevalue" class="tab-content">
+                <div class="section-header">
+                    <h2>🔢 Place Value Detective</h2>
+                    <p class="subtitle">Discover what each digit means in a decimal!</p>
+                </div>
+
+                <div class="place-value-input">
+                    <label>Enter a decimal number:</label>
+                    <input type="text" id="placeValueInput" class="big-input" value="0.51" placeholder="Try 0.051 or 0.510">
+                </div>
+
+                <div class="place-value-table-container">
+                    <div class="place-value-table" id="placeValueTable">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="money-visual">
+                    <h3>💰 Think of it as Money!</h3>
+                    <div class="money-display" id="moneyDisplay">
+                        <!-- Generated by JS -->
+                    </div>
+                    <p class="money-explanation" id="moneyExplanation"></p>
+                </div>
+
+                <div class="blocks-visual">
+                    <h3>🧱 Base-10 Blocks</h3>
+                    <p class="blocks-subtitle">If 1 whole = 1000 tiny cubes...</p>
+                    <div class="blocks-container" id="blocksContainer">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="place-value-tips">
+                    <div class="tip-card">
+                        <span class="tip-emoji">🎯</span>
+                        <h4>The Zero Trick</h4>
+                        <p>Adding zeros AFTER the last digit doesn't change the value: 0.5 = 0.50 = 0.500</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-emoji">⚠️</span>
+                        <h4>But Watch Out!</h4>
+                        <p>Adding zeros BEFORE digits DOES change the value: 0.5 ≠ 0.05 ≠ 0.005</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playground Tab -->
+            <section id="playground" class="tab-content">
+                <div class="section-header">
+                    <h2>🎮 Interactive Playground</h2>
+                    <p class="subtitle">Drag, click, and explore!</p>
+                </div>
+
+                <div class="playground-grid">
+                    <!-- Pizza Builder -->
+                    <div class="playground-card">
+                        <h3>🍕 Pizza Fractions</h3>
+                        <p>Click slices to eat them!</p>
+                        <div class="pizza-container">
+                            <svg id="pizzaSvg" viewBox="0 0 200 200"></svg>
+                        </div>
+                        <div class="pizza-info">
+                            <span id="pizzaFraction">8/8</span>
+                            <span>=</span>
+                            <span id="pizzaDecimal">1.00</span>
+                            <span id="pizzaPercent">(100%)</span>
+                        </div>
+                        <button class="reset-btn" id="resetPizza">🔄 New Pizza</button>
+                    </div>
+
+                    <!-- Decimal Slider -->
+                    <div class="playground-card">
+                        <h3>🎚️ Decimal Slider</h3>
+                        <p>Slide to see decimals change!</p>
+                        <div class="slider-container">
+                            <input type="range" id="decimalSlider" min="0" max="100" value="50" class="big-slider">
+                            <div class="slider-labels">
+                                <span>0</span>
+                                <span>0.5</span>
+                                <span>1</span>
+                            </div>
+                        </div>
+                        <div class="slider-display">
+                            <div class="slider-value" id="sliderValue">0.50</div>
+                            <div class="slider-fraction" id="sliderFraction">= 50/100 = 1/2</div>
+                        </div>
+                        <div class="slider-bar-visual">
+                            <div class="slider-bar-fill" id="sliderBarFill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Fraction Matcher -->
+                    <div class="playground-card wide">
+                        <h3>🎯 Quick Match Challenge</h3>
+                        <p>Match the fraction to its decimal!</p>
+                        <div class="match-game" id="matchGame">
+                            <div class="match-question" id="matchQuestion">1/4</div>
+                            <div class="match-options" id="matchOptions">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                        <div class="match-feedback" id="matchFeedback"></div>
+                        <div class="match-score">Score: <span id="matchScore">0</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section id="quiz" class="tab-content">
+                <div class="section-header">
+                    <h2>🏆 Challenge Mode</h2>
+                    <p class="subtitle">Test your fraction & decimal skills!</p>
+                </div>
+
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quizProgress"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">Question 1 of 10</span>
+                    </div>
+
+                    <div class="quiz-question-card" id="quizQuestionCard">
+                        <div class="question-type" id="questionType">🎯 Convert</div>
+                        <div class="question-text" id="questionText">What is 3/4 as a decimal?</div>
+                        <div class="question-visual" id="questionVisual"></div>
+                        <div class="answer-options" id="answerOptions">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-feedback" id="quizFeedback"></div>
+                </div>
+
+                <div class="quiz-results hidden" id="quizResults">
+                    <div class="results-card">
+                        <div class="results-emoji" id="resultsEmoji">🌟</div>
+                        <h3 id="resultsTitle">Amazing Job!</h3>
+                        <div class="results-score" id="resultsScore">8/10</div>
+                        <p id="resultsMessage">You're becoming a fraction master!</p>
+                        <button class="primary-btn" id="retryQuiz">🔄 Try Again</button>
+                    </div>
+                </div>
+
+                <div class="quiz-start" id="quizStart">
+                    <div class="start-card">
+                        <h3>Ready to test your skills?</h3>
+                        <p>10 questions about fractions and decimals</p>
+                        <div class="difficulty-select">
+                            <button class="difficulty-btn active" data-difficulty="easy">😊 Easy</button>
+                            <button class="difficulty-btn" data-difficulty="medium">🤔 Medium</button>
+                            <button class="difficulty-btn" data-difficulty="hard">🔥 Hard</button>
+                        </div>
+                        <button class="primary-btn big" id="startQuiz">🚀 Start Quiz!</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mascot -->
+        <div class="mascot" id="mascot">
+            <div class="mascot-bubble" id="mascotBubble">
+                <p id="mascotText">Hi! I'm Deci the Decimal Dog! 🐕 Click on me for tips!</p>
+            </div>
+            <div class="mascot-character">🐕</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
